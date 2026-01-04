@@ -1,0 +1,279 @@
+﻿
+@model RegisterViewModel
+@{
+    ViewData["Title"] = "Register";
+}
+
+<div class="row justify-content-center">
+    <div class="col-md-8 col-lg-7">
+        <div class="card shadow-lg">
+            <div class="card-header bg-primary text-white text-center py-3">
+                <h3 class="mb-0"><i class="fas fa-user-plus me-2"></i>Create Account</h3>
+            </div>
+            <div class="card-body p-4">
+
+                <!-- Debug Information (remove in production) -->
+                @if (ViewBag.InstitutionCount != null)
+                {
+                    <div class="alert alert-info">
+                        <strong>Debug Info:</strong>
+                        Institutions loaded: @ViewBag.InstitutionCount
+                    </div>
+                }
+
+                @if (ViewBag.ErrorMessage != null)
+                {
+                    <div class="alert alert-warning">
+                        <i class="fas fa-exclamation-triangle me-2"></i>
+                        @ViewBag.ErrorMessage
+                    </div>
+                }
+
+                @if (!ViewBag.HasInstitutions)
+                {
+                    <div class="alert alert-danger">
+                        <i class="fas fa-university me-2"></i>
+                        <strong>No Institutions Available!</strong>
+                        <p class="mb-0 mt-2">
+                            There are no institutions configured in the system.
+                            Please contact the system administrator to add institutions before registering.
+                        </p>
+                        @if (User.IsInRole("Admin") || User.IsInRole("SuperAdmin"))
+                        {
+                            <div class="mt-3">
+                                <a href="@Url.Action("Create", "Institution")" class="btn btn-sm btn-success">
+                                    <i class="fas fa-plus me-1"></i>Add New Institution
+                                </a>
+                            </div>
+                        }
+                    </div>
+                }
+
+                <form method="post" asp-action="Register" id="registerForm">
+                    @Html.AntiForgeryToken()
+
+                    <div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
+
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label for="email" class="form-label">Email Address *</label>
+                            <div class="input-group">
+                                <span class="input-group-text"><i class="fas fa-envelope"></i></span>
+                                <input type="email" class="form-control" id="email" name="email"
+                                       placeholder="your.email@example.com" required
+                                       data-bs-toggle="tooltip"
+                                       title="Enter your valid email address">
+                            </div>
+                            <small class="form-text text-muted">Your institutional email is preferred</small>
+                        </div>
+
+                        <div class="col-md-6 mb-3">
+                            <label for="phoneNumber" class="form-label">Phone Number</label>
+                            <div class="input-group">
+                                <span class="input-group-text"><i class="fas fa-phone"></i></span>
+                                <input type="tel" class="form-control" id="phoneNumber" name="phoneNumber"
+                                       placeholder="+8801XXXXXXXXX">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label for="password" class="form-label">Password *</label>
+                            <div class="input-group">
+                                <span class="input-group-text"><i class="fas fa-lock"></i></span>
+                                <input type="password" class="form-control" id="password" name="password"
+                                       placeholder="Create a password" required
+                                       pattern="^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[^\da-zA-Z]).{8,}$"
+                                       title="Must contain at least 8 characters, one uppercase, one lowercase, one number and one special character">
+                                <button class="btn btn-outline-secondary" type="button" id="togglePassword">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                            </div>
+                            <div id="passwordStrength" class="mt-2"></div>
+                        </div>
+
+                        <div class="col-md-6 mb-3">
+                            <label for="confirmPassword" class="form-label">Confirm Password *</label>
+                            <div class="input-group">
+                                <span class="input-group-text"><i class="fas fa-lock"></i></span>
+                                <input type="password" class="form-control" id="confirmPassword" name="confirmPassword"
+                                       placeholder="Confirm your password" required>
+                                <button class="btn btn-outline-secondary" type="button" id="toggleConfirmPassword">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                            </div>
+                            <div id="passwordMatch" class="mt-2"></div>
+                        </div>
+                    </div>
+
+                    <div class="mb-4">
+                        <label for="institutionId" class="form-label">Select Institution *</label>
+                        <select class="form-select" id="institutionId" name="institutionId" required
+                        @if (!ViewBag.HasInstitutions)
+                        {
+                            <text>disabled</text>
+                        }>
+                            <option value="">-- Select Institution --</option>
+                            @if (ViewBag.Institutions != null)
+                            {
+                                foreach (var institution in ViewBag.Institutions)
+                                {
+                                            <option value="@institution.InstitutionId">
+                                        @institution.InstitutionName
+                                        @if (!institution.IsActive)
+                                        {
+                                            <text>(Inactive)</text>
+                                        }
+                                            </option>
+                                }
+                            }
+                        </select>
+                        @if (!ViewBag.HasInstitutions)
+                        {
+                            <small class="text-danger">No institutions available. Please contact administrator.</small>
+                        }
+                        else
+                        {
+                            <small class="form-text text-muted">Select your educational institution</small>
+                        }
+                    </div>
+
+                    <div class="alert alert-info">
+                        <i class="fas fa-info-circle me-2"></i>
+                        <strong>Note:</strong> After registration, your account will be reviewed by the institution admin.
+                        You'll receive an email when your account is activated.
+                    </div>
+
+                    <div class="form-check mb-4">
+                        <input class="form-check-input" type="checkbox" id="terms" required
+                        @if (!ViewBag.HasInstitutions)
+                        {
+                            <text>disabled</text>
+                        }>
+                        <label class="form-check-label" for="terms">
+                            I agree to the <a href="#" data-bs-toggle="modal" data-bs-target="#termsModal">Terms & Conditions</a>
+                        </label>
+                    </div>
+
+                    <div class="d-grid gap-2">
+                        <button type="submit" class="btn btn-primary btn-lg"
+                        @if (!ViewBag.HasInstitutions)
+                        {
+                            <text>disabled</text>
+                        }>
+                            <i class="fas fa-user-plus me-2"></i>Create Account
+                        </button>
+                        <a asp-action="Login" class="btn btn-outline-secondary">
+                            <i class="fas fa-sign-in-alt me-2"></i>Already have an account? Login
+                        </a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Terms & Conditions Modal -->
+<div class="modal fade" id="termsModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Terms & Conditions</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <!-- Terms content remains same -->
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        // Toggle password visibility
+        document.getElementById('togglePassword').addEventListener('click', function() {
+            const passwordInput = document.getElementById('password');
+            const type = passwordInput.getAttribute('type') === 'password' ? 'text' : 'password';
+            passwordInput.setAttribute('type', type);
+            this.innerHTML = type === 'password' ? '<i class="fas fa-eye"></i>' : '<i class="fas fa-eye-slash"></i>';
+        });
+
+        document.getElementById('toggleConfirmPassword').addEventListener('click', function() {
+            const confirmPasswordInput = document.getElementById('confirmPassword');
+            const type = confirmPasswordInput.getAttribute('type') === 'password' ? 'text' : 'password';
+            confirmPasswordInput.setAttribute('type', type);
+            this.innerHTML = type === 'password' ? '<i class="fas fa-eye"></i>' : '<i class="fas fa-eye-slash"></i>';
+        });
+
+        // Password strength indicator
+        document.getElementById('password').addEventListener('input', function() {
+            const password = this.value;
+            checkPasswordStrength(password);
+        });
+
+        function checkPasswordStrength(password) {
+            let strength = 0;
+            const strengthIndicator = document.getElementById('passwordStrength');
+            const messages = ['Very Weak', 'Weak', 'Fair', 'Good', 'Strong'];
+            const colors = ['danger', 'warning', 'info', 'primary', 'success'];
+            const width = ['20%', '40%', '60%', '80%', '100%'];
+
+            if (password.length >= 8) strength++;
+            if (/[A-Z]/.test(password)) strength++;
+            if (/[a-z]/.test(password)) strength++;
+            if (/[0-9]/.test(password)) strength++;
+            if (/[^A-Za-z0-9]/.test(password)) strength++;
+
+            strengthIndicator.innerHTML = `
+                <div class="progress" style="height: 8px;">
+                    <div class="progress-bar bg-${colors[strength]} progress-bar-striped"
+                         style="width: ${width[strength]}"></div>
+                </div>
+                <small class="text-${colors[strength]} mt-1 d-block">
+                    <i class="fas fa-shield-alt me-1"></i>${messages[strength]}
+                </small>
+            `;
+        }
+
+        // Check password match
+        document.getElementById('confirmPassword').addEventListener('input', function() {
+            const password = document.getElementById('password').value;
+            const confirmPassword = this.value;
+            const matchIndicator = document.getElementById('passwordMatch');
+
+            if (confirmPassword === '') {
+                matchIndicator.innerHTML = '';
+                return;
+            }
+
+            if (password === confirmPassword) {
+                matchIndicator.innerHTML = `
+                    <small class="text-success">
+                        <i class="fas fa-check-circle me-1"></i>Passwords match
+                    </small>
+                `;
+            } else {
+                matchIndicator.innerHTML = `
+                    <small class="text-danger">
+                        <i class="fas fa-times-circle me-1"></i>Passwords do not match
+                    </small>
+                `;
+            }
+        });
+
+        // Initialize tooltips
+        document.addEventListener('DOMContentLoaded', function() {
+            var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'));
+            var tooltipList = tooltipTriggerList.map(function (tooltipTriggerEl) {
+                return new bootstrap.Tooltip(tooltipTriggerEl);
+            });
+
+            // Focus on email field
+            document.getElementById('email').focus();
+
+            // Debug: Log institution count
+            console.log('Institutions loaded:', @ViewBag.InstitutionCount);
+        });
+    </script>
+}

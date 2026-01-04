@@ -1,0 +1,53 @@
+﻿@{
+    ViewData["Title"] = "Dashboard";
+}
+
+<div class="container-fluid">
+    <div class="row justify-content-center" style="min-height: 70vh;">
+        <div class="col-lg-6 col-md-8 d-flex align-items-center">
+            <div class="card shadow-sm w-100">
+                <div class="card-body text-center p-5">
+                    <div class="mb-4">
+                        <i class="fas fa-exclamation-triangle text-warning" style="font-size: 4rem;"></i>
+                    </div>
+                    <h3 class="mb-3">Welcome to Alumni Management System</h3>
+                    <p class="text-muted mb-4">
+                        It looks like you don't have a role assigned yet, or your role hasn't been configured properly.
+                    </p>
+
+                    <div class="alert alert-warning" role="alert">
+                        <i class="fas fa-info-circle me-2"></i>
+                        <strong>No Dashboard Available</strong>
+                        <p class="mb-0 mt-2">Please contact your institution administrator to assign you a proper role.</p>
+                    </div>
+
+                    <div class="d-grid gap-2 mt-4">
+                        <a asp-controller="Home" asp-action="Index" class="btn btn-primary">
+                            <i class="fas fa-home me-2"></i>Go to Home
+                        </a>
+                        <a asp-controller="Account" asp-action="Logout" class="btn btn-outline-secondary">
+                            <i class="fas fa-sign-out-alt me-2"></i>Logout
+                        </a>
+                    </div>
+
+                    <div class="mt-4">
+                        <small class="text-muted">
+                            <i class="fas fa-question-circle me-1"></i>
+                            Need help? Contact: <a href="mailto:support@yourinstitution.com">support@yourinstitution.com</a>
+                        </small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .card {
+        border-radius: 15px;
+    }
+
+    .alert-warning {
+        border-left: 4px solid #ffc107;
+    }
+</style>

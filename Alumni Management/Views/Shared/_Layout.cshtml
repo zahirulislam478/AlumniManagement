@@ -1,0 +1,683 @@
+﻿<!DOCTYPE html>
+<html lang="en" class="h-100">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Alumni Management System</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <style>
+        :root {
+            --primary-color: #7c3aed;
+            --secondary-color: #6d28d9;
+            --accent-color: #8b5cf6;
+            --success-color: #16a34a;
+            --danger-color: #dc2626;
+            --warning-color: #f59e0b;
+            --info-color: #0891b2;
+            --light-color: #f8fafc;
+            --dark-color: #1e293b;
+        }
+
+        /* Base Styles */
+        html, body {
+            height: 100%;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #faf5ff 0%, #f3e8ff 100%);
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        main {
+            flex: 1 0 auto;
+        }
+
+        /* Header Wrapper */
+        .header-wrapper {
+            background: linear-gradient(135deg, #6d28d9 0%, #7c3aed 50%, #8b5cf6 100%);
+            box-shadow: 0 4px 20px rgba(124, 58, 237, 0.3);
+            position: relative;
+            z-index: 1000;
+        }
+
+        /* Top Bar */
+        .top-bar {
+            background: rgba(0, 0, 0, 0.2);
+            padding: 0.7rem 0;
+            font-size: 0.875rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+        }
+
+            .top-bar a {
+                color: rgba(255, 255, 255, 0.95);
+                text-decoration: none;
+                margin: 0 1rem;
+                transition: color 0.3s;
+            }
+
+                .top-bar a:hover {
+                    color: white;
+                }
+
+            .top-bar .social-icons a {
+                margin: 0 0.5rem;
+                font-size: 1rem;
+            }
+
+        /* Main Navigation */
+        .navbar {
+            padding: 1.2rem 0;
+            background: transparent;
+        }
+
+        .navbar-brand {
+            font-weight: 800;
+            font-size: 1.5rem;
+            color: white !important;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            text-decoration: none;
+        }
+
+        .brand-icon {
+            width: 50px;
+            height: 50px;
+            background: rgba(255, 255, 255, 0.25);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.6rem;
+            border: 2px solid rgba(255, 255, 255, 0.4);
+            transition: all 0.3s;
+        }
+
+        .navbar-brand:hover .brand-icon {
+            background: rgba(255, 255, 255, 0.35);
+            transform: scale(1.08);
+        }
+
+        .brand-text {
+            display: flex;
+            flex-direction: column;
+            line-height: 1.2;
+        }
+
+        .brand-title {
+            font-size: 1.4rem;
+            font-weight: 800;
+        }
+
+        .brand-subtitle {
+            font-size: 0.7rem;
+            font-weight: 500;
+            opacity: 0.95;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        /* Navigation Links */
+        .navbar-nav {
+            gap: 0.5rem;
+        }
+
+        .nav-link {
+            color: rgba(255, 255, 255, 0.95) !important;
+            font-weight: 600;
+            padding: 0.7rem 1.2rem !important;
+            border-radius: 10px;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+            .nav-link:hover {
+                background: rgba(255, 255, 255, 0.2);
+                color: white !important;
+                transform: translateY(-2px);
+            }
+
+            .nav-link i {
+                font-size: 1.1rem;
+            }
+
+        /* Dropdown Menu */
+        .dropdown-menu {
+            border: none;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+            border-radius: 12px;
+            padding: 0.5rem;
+            margin-top: 0.5rem;
+            background: white;
+        }
+
+        .dropdown-item {
+            padding: 0.8rem 1.2rem;
+            border-radius: 8px;
+            transition: all 0.3s;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+            .dropdown-item i {
+                width: 20px;
+                text-align: center;
+            }
+
+            .dropdown-item:hover {
+                background: linear-gradient(135deg, var(--primary-color), var(--accent-color));
+                color: white;
+            }
+
+        .dropdown-divider {
+            margin: 0.5rem 0;
+        }
+
+        /* Auth Buttons */
+        .btn-login {
+            background: rgba(255, 255, 255, 0.2) !important;
+            border: 2px solid rgba(255, 255, 255, 0.4) !important;
+            color: white !important;
+        }
+
+            .btn-login:hover {
+                background: rgba(255, 255, 255, 0.3) !important;
+                border-color: rgba(255, 255, 255, 0.6) !important;
+            }
+
+        .btn-register {
+            background: white !important;
+            color: var(--primary-color) !important;
+            border: 2px solid white !important;
+        }
+
+            .btn-register:hover {
+                background: rgba(255, 255, 255, 0.95) !important;
+                transform: translateY(-2px);
+                box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            }
+
+        /* Mobile Toggle */
+        .navbar-toggler {
+            border: 2px solid rgba(255, 255, 255, 0.5);
+            padding: 0.5rem 0.75rem;
+            border-radius: 8px;
+        }
+
+            .navbar-toggler:focus {
+                box-shadow: 0 0 0 0.2rem rgba(255, 255, 255, 0.25);
+            }
+
+        .navbar-toggler-icon {
+            background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba(255, 255, 255, 1)' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+        }
+
+        /* User Badge */
+        .user-badge {
+            background: rgba(255, 255, 255, 0.2);
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            padding: 0.6rem 1.2rem !important;
+            border-radius: 10px;
+        }
+
+            .user-badge:hover {
+                background: rgba(255, 255, 255, 0.3);
+                border-color: rgba(255, 255, 255, 0.5);
+            }
+
+        /* Hero Carousel - Full Width */
+        .hero-carousel {
+            border-radius: 0;
+            overflow: hidden;
+            box-shadow: 0 10px 40px rgba(124, 58, 237, 0.2);
+            margin: 0;
+            width: 100%;
+        }
+
+        .hero-slide {
+            padding: 6rem 0;
+            position: relative;
+            min-height: 650px;
+            display: flex;
+            align-items: center;
+        }
+
+        .hero-content {
+            color: white;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.25);
+            backdrop-filter: blur(10px);
+            padding: 0.7rem 1.8rem;
+            border-radius: 50px;
+            font-size: 1rem;
+            font-weight: 600;
+            margin-bottom: 2rem;
+            border: 2px solid rgba(255, 255, 255, 0.4);
+        }
+
+        .hero-title {
+            font-size: 4rem;
+            font-weight: 900;
+            line-height: 1.2;
+            margin-bottom: 2rem;
+            text-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .hero-subtitle {
+            font-size: 1.4rem;
+            margin-bottom: 2.5rem;
+            opacity: 0.95;
+            line-height: 1.7;
+            max-width: 600px;
+        }
+
+        .hero-buttons .btn {
+            padding: 1.1rem 2.5rem;
+            font-weight: 600;
+            border-radius: 12px;
+            transition: all 0.3s;
+            font-size: 1.1rem;
+        }
+
+            .hero-buttons .btn:hover {
+                transform: translateY(-3px);
+                box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            }
+
+        .hero-stats {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .stat-card {
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(20px);
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-radius: 16px;
+            padding: 1.8rem;
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            transition: all 0.3s;
+        }
+
+            .stat-card:hover {
+                background: rgba(255, 255, 255, 0.3);
+                transform: translateX(-10px);
+            }
+
+        .stat-icon {
+            width: 75px;
+            height: 75px;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            color: white;
+        }
+
+        .stat-info h3 {
+            font-size: 2.2rem;
+            font-weight: 900;
+            margin: 0;
+            color: white;
+        }
+
+        .stat-info p {
+            margin: 0;
+            color: rgba(255, 255, 255, 0.95);
+            font-weight: 500;
+            font-size: 1.05rem;
+        }
+
+        .carousel-control-prev-icon,
+        .carousel-control-next-icon {
+            background-color: rgba(124, 58, 237, 0.7);
+            border-radius: 50%;
+            padding: 2.5rem;
+            width: 60px;
+            height: 60px;
+        }
+
+            .carousel-control-prev-icon:hover,
+            .carousel-control-next-icon:hover {
+                background-color: rgba(124, 58, 237, 0.9);
+            }
+
+        .carousel-indicators button {
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            margin: 0 6px;
+        }
+
+        /* Footer */
+        .footer {
+            flex-shrink: 0;
+            background-color: var(--dark-color);
+            color: white;
+            padding: 3rem 0 1.5rem 0;
+            margin-top: auto;
+        }
+
+            .footer h5, .footer h6 {
+                color: white;
+                margin-bottom: 1rem;
+            }
+
+            .footer a {
+                color: rgba(255, 255, 255, 0.8);
+                text-decoration: none;
+                transition: all 0.3s;
+            }
+
+                .footer a:hover {
+                    color: var(--accent-color);
+                }
+
+            .footer hr {
+                opacity: 0.2;
+                margin: 2rem 0 1.5rem 0;
+            }
+
+        /* Alerts */
+        .alert {
+            border-radius: 10px;
+            border: none;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        /* Mobile Responsive */
+        @@media (max-width: 991.98px) {
+            .navbar-collapse
+
+        {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(10px);
+            border-radius: 12px;
+            padding: 1rem;
+            margin-top: 1rem;
+        }
+
+        .nav-link {
+            margin: 0.25rem 0;
+        }
+
+        .hero-slide {
+            padding: 4rem 0;
+            min-height: 500px;
+        }
+
+        .hero-title {
+            font-size: 2.5rem;
+        }
+
+        .hero-subtitle {
+            font-size: 1.1rem;
+        }
+
+        }
+
+        @@media (max-width: 767.98px) {
+            .hero-title
+
+        {
+            font-size: 2rem;
+        }
+
+        .hero-subtitle {
+            font-size: 1rem;
+        }
+
+        .hero-buttons .btn {
+            padding: 0.9rem 1.8rem;
+            font-size: 1rem;
+        }
+
+        }
+    </style>
+</head>
+<body class="d-flex flex-column h-100">
+    <header class="header-wrapper">
+        <!-- Top Bar -->
+        <div class="top-bar d-none d-lg-block">
+            <div class="container">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div class="top-bar-left">
+                        <a href="mailto:info@alumni.edu.bd">
+                            <i class="fas fa-envelope me-1"></i>info@alumni.edu.bd
+                        </a>
+                        <a href="tel:+8801XXXXXXXXX">
+                            <i class="fas fa-phone me-1"></i>+880 1XXX-XXXXXX
+                        </a>
+                    </div>
+                    <div class="social-icons">
+                        <a href="#" title="Facebook"><i class="fab fa-facebook"></i></a>
+                        <a href="#" title="Twitter"><i class="fab fa-twitter"></i></a>
+                        <a href="#" title="LinkedIn"><i class="fab fa-linkedin"></i></a>
+                        <a href="#" title="Instagram"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Navigation -->
+        <nav class="navbar navbar-expand-lg navbar-dark">
+            <div class="container">
+                <a class="navbar-brand" href="/">
+                    <div class="brand-icon">
+                        <i class="fas fa-graduation-cap"></i>
+                    </div>
+                    <div class="brand-text">
+                        <div class="brand-title">Alumni Network</div>
+                        <div class="brand-subtitle">Connect & Grow</div>
+                    </div>
+                </a>
+
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <div class="collapse navbar-collapse" id="navbarNav">
+                    <ul class="navbar-nav ms-auto align-items-lg-center">
+                        <li class="nav-item">
+                            <a class="nav-link" asp-controller="Home" asp-action="Index">
+                                <i class="fas fa-home"></i>
+                                <span>Home</span>
+                            </a>
+                        </li>
+
+                        @if (User.Identity.IsAuthenticated)
+                        {
+                            <li class="nav-item">
+                                <a class="nav-link" asp-controller="Dashboard" asp-action="Index">
+                                    <i class="fas fa-tachometer-alt"></i>
+                                    <span>Dashboard</span>
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" asp-controller="Alumni" asp-action="Index">
+                                    <i class="fas fa-users"></i>
+                                    <span>Directory</span>
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" asp-controller="Events" asp-action="Index">
+                                    <i class="fas fa-calendar"></i>
+                                    <span>Events</span>
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" asp-controller="Jobs" asp-action="Index">
+                                    <i class="fas fa-briefcase"></i>
+                                    <span>Jobs</span>
+                                </a>
+                            </li>
+                            <li class="nav-item dropdown">
+                                <a class="nav-link dropdown-toggle user-badge" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                    <i class="fas fa-user-circle"></i>
+                                    <span>@User.Identity.Name</span>
+                                </a>
+                                <ul class="dropdown-menu dropdown-menu-end">
+                                    <li>
+                                        <a class="dropdown-item" asp-controller="Alumni" asp-action="Edit">
+                                            <i class="fas fa-user-edit"></i>
+                                            <span>My Profile</span>
+                                        </a>
+                                    </li>
+                                    <li>
+                                        <a class="dropdown-item" asp-controller="Dashboard" asp-action="Index">
+                                            <i class="fas fa-tachometer-alt"></i>
+                                            <span>Dashboard</span>
+                                        </a>
+                                    </li>
+                                    <li><hr class="dropdown-divider"></li>
+                                    <li>
+                                        <form method="post" asp-controller="Account" asp-action="Logout" class="d-inline">
+                                            <button type="submit" class="dropdown-item text-danger">
+                                                <i class="fas fa-sign-out-alt"></i>
+                                                <span>Logout</span>
+                                            </button>
+                                        </form>
+                                    </li>
+                                </ul>
+                            </li>
+                        }
+                        else
+                        {
+                            <li class="nav-item">
+                                <a class="nav-link btn-login" asp-controller="Account" asp-action="Login">
+                                    <i class="fas fa-sign-in-alt"></i>
+                                    <span>Login</span>
+                                </a>
+                            </li>
+                            <li class="nav-item ms-2">
+                                <a class="nav-link btn-register" asp-controller="Account" asp-action="Register">
+                                    <i class="fas fa-user-plus"></i>
+                                    <span>Register</span>
+                                </a>
+                            </li>
+                        }
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main class="flex-shrink-0">
+        <div class="container-fluid px-0">
+            @if (TempData["Success"] != null)
+            {
+                <div class="container">
+                    <div class="alert alert-success alert-dismissible fade show mt-3" role="alert">
+                        <i class="fas fa-check-circle me-2"></i>@TempData["Success"]
+                        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                    </div>
+                </div>
+            }
+            @if (TempData["Error"] != null)
+            {
+                <div class="container">
+                    <div class="alert alert-danger alert-dismissible fade show mt-3" role="alert">
+                        <i class="fas fa-exclamation-circle me-2"></i>@TempData["Error"]
+                        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                    </div>
+                </div>
+            }
+
+            @RenderBody()
+        </div>
+    </main>
+
+    <footer class="footer mt-auto">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-md-4 col-lg-3">
+                    <h5 class="mb-3">
+                        <i class="fas fa-graduation-cap me-2"></i>Alumni Management
+                    </h5>
+                    <p class="text-white-50 mb-3">Connecting alumni and fostering lifelong relationships.</p>
+                    <div class="social-links">
+                        <a href="#" class="text-white me-3"><i class="fab fa-facebook fa-lg"></i></a>
+                        <a href="#" class="text-white me-3"><i class="fab fa-twitter fa-lg"></i></a>
+                        <a href="#" class="text-white me-3"><i class="fab fa-linkedin fa-lg"></i></a>
+                        <a href="#" class="text-white"><i class="fab fa-instagram fa-lg"></i></a>
+                    </div>
+                </div>
+
+                <div class="col-md-4 col-lg-3">
+                    <h6 class="mb-3">Quick Links</h6>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><a asp-controller="Home" asp-action="About"><i class="fas fa-angle-right me-2"></i>About Us</a></li>
+                        <li class="mb-2"><a asp-controller="Alumni" asp-action="Index"><i class="fas fa-angle-right me-2"></i>Alumni Directory</a></li>
+                        <li class="mb-2"><a asp-controller="Events" asp-action="Index"><i class="fas fa-angle-right me-2"></i>Events</a></li>
+                        <li class="mb-2"><a asp-controller="Jobs" asp-action="Index"><i class="fas fa-angle-right me-2"></i>Career Opportunities</a></li>
+                    </ul>
+                </div>
+
+                <div class="col-md-4 col-lg-3">
+                    <h6 class="mb-3">Support</h6>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><a asp-controller="Home" asp-action="Contact"><i class="fas fa-angle-right me-2"></i>Contact Us</a></li>
+                        <li class="mb-2"><a asp-controller="Home" asp-action="Privacy"><i class="fas fa-angle-right me-2"></i>Privacy Policy</a></li>
+                        <li class="mb-2"><a href="#"><i class="fas fa-angle-right me-2"></i>Terms of Service</a></li>
+                        <li class="mb-2"><a href="#"><i class="fas fa-angle-right me-2"></i>Help Center</a></li>
+                    </ul>
+                </div>
+
+                <div class="col-md-12 col-lg-3">
+                    <h6 class="mb-3">Contact Info</h6>
+                    <ul class="list-unstyled text-white-50">
+                        <li class="mb-2"><i class="fas fa-map-marker-alt me-2"></i>Dhaka, Bangladesh</li>
+                        <li class="mb-2"><i class="fas fa-phone me-2"></i>+880 1XXX-XXXXXX</li>
+                        <li class="mb-2"><i class="fas fa-envelope me-2"></i>info@alumni.edu.bd</li>
+                    </ul>
+                </div>
+            </div>
+
+            <hr class="bg-light">
+
+            <div class="row">
+                <div class="col-md-6 text-center text-md-start">
+                    <p class="text-white-50 mb-0">&copy; @DateTime.Now.Year Alumni Management System. All rights reserved.</p>
+                </div>
+                <div class="col-md-6 text-center text-md-end">
+                    <p class="text-white-50 mb-0">Made with <i class="fas fa-heart text-danger"></i> for Bangladesh</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+
+    <script>
+        setTimeout(function() {
+            var alerts = document.querySelectorAll('.alert');
+            alerts.forEach(function(alert) {
+                var bsAlert = new bootstrap.Alert(alert);
+                bsAlert.close();
+            });
+        }, 5000);
+    </script>
+
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

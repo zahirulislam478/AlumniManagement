@@ -1,0 +1,64 @@
+﻿@model IEnumerable<Student>
+@{
+    ViewData["Title"] = "Students Management";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2 class="fw-bold"><i class="fas fa-user-graduate text-primary me-2"></i>Students Management</h2>
+</div>
+
+<div class="card">
+    <div class="card-body">
+        <div class="table-responsive">
+            <table class="table table-hover">
+                <thead>
+                    <tr>
+                        <th>Student ID</th>
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>Department</th>
+                        <th>Batch</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var student in Model)
+                    {
+                        <tr>
+                            <td><strong>@student.StudentIdNumber</strong></td>
+                            <td>@student.FirstName @student.LastName</td>
+                            <td>@student.Email</td>
+                            <td>@student.Department?.ShortName</td>
+                            <td>@student.Batch?.BatchName</td>
+                            <td>
+                                <span class="badge bg-@(student.RegistrationStatus == "Verified" ? "success" : "warning")">
+                                    @student.RegistrationStatus
+                                </span>
+                            </td>
+                            <td>
+                                @if (student.RegistrationStatus == "Pending")
+                                {
+                                    <form method="post" asp-action="Approve" asp-route-id="@student.StudentId" class="d-inline">
+                                        <button type="submit" class="btn btn-sm btn-success">
+                                            <i class="fas fa-check"></i> Approve
+                                        </button>
+                                    </form>
+                                }
+                                @if (!student.IsConverted)
+                                {
+                                    <form method="post" asp-action="ConvertToAlumni" asp-route-id="@student.StudentId"
+                                          class="d-inline" onsubmit="return confirm('Convert this student to alumni?')">
+                                        <button type="submit" class="btn btn-sm btn-primary">
+                                            <i class="fas fa-user-check"></i> Convert
+                                        </button>
+                                    </form>
+                                }
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

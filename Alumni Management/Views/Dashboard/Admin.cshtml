@@ -1,0 +1,129 @@
+﻿@{
+    ViewData["Title"] = "Admin Dashboard";
+}
+
+<h2 class="fw-bold mb-4">
+    <i class="fas fa-tachometer-alt text-primary me-2"></i>Admin Dashboard
+</h2>
+
+<div class="row g-4 mb-4">
+    <div class="col-md-3">
+        <div class="stats-card">
+            <div class="d-flex justify-content-between align-items-center">
+                <div>
+                    <h6 class="text-muted mb-1">Total Alumni</h6>
+                    <h2 class="fw-bold mb-0">@ViewBag.TotalAlumni</h2>
+                </div>
+                <div class="stats-icon bg-primary bg-opacity-10 text-primary">
+                    <i class="fas fa-users"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="stats-card">
+            <div class="d-flex justify-content-between align-items-center">
+                <div>
+                    <h6 class="text-muted mb-1">Total Students</h6>
+                    <h2 class="fw-bold mb-0">@ViewBag.TotalStudents</h2>
+                </div>
+                <div class="stats-icon bg-success bg-opacity-10 text-success">
+                    <i class="fas fa-user-graduate"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="stats-card">
+            <div class="d-flex justify-content-between align-items-center">
+                <div>
+                    <h6 class="text-muted mb-1">Total Events</h6>
+                    <h2 class="fw-bold mb-0">@ViewBag.TotalEvents</h2>
+                </div>
+                <div class="stats-icon bg-warning bg-opacity-10 text-warning">
+                    <i class="fas fa-calendar-alt"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="stats-card">
+            <div class="d-flex justify-content-between align-items-center">
+                <div>
+                    <h6 class="text-muted mb-1">Job Posts</h6>
+                    <h2 class="fw-bold mb-0">@ViewBag.TotalJobs</h2>
+                </div>
+                <div class="stats-icon bg-info bg-opacity-10 text-info">
+                    <i class="fas fa-briefcase"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row g-4">
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <h5 class="mb-0"><i class="fas fa-users me-2"></i>Recent Alumni</h5>
+                <a asp-controller="Alumni" asp-action="Index" class="btn btn-sm btn-outline-light">View All</a>
+            </div>
+            <div class="card-body p-0">
+                <div class="table-responsive">
+                    <table class="table table-hover mb-0">
+                        <thead>
+                            <tr>
+                                <th>Name</th>
+                                <th>Department</th>
+                                <th>Batch</th>
+                                <th>Joined</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var alumni in ViewBag.RecentAlumni)
+                            {
+                                <tr>
+                                    <td>
+                                        <strong>@alumni.FirstName @alumni.LastName</strong>
+                                    </td>
+                                    <td>@alumni.Department?.ShortName</td>
+                                    <td>@alumni.Batch?.BatchName</td>
+                                    <td>
+                                        <small class="text-muted">@alumni.CreatedAt.ToString("MMM dd")</small>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0"><i class="fas fa-tools me-2"></i>Quick Actions</h5>
+            </div>
+            <div class="card-body">
+                <div class="d-grid gap-2">
+                    <a asp-controller="Students" asp-action="Index" class="btn btn-outline-primary text-start">
+                        <i class="fas fa-user-graduate me-2"></i>Manage Students
+                    </a>
+                    <a asp-controller="Departments" asp-action="Index" class="btn btn-outline-success text-start">
+                        <i class="fas fa-building me-2"></i>Manage Departments
+                    </a>
+                    <a asp-controller="Batches" asp-action="Index" class="btn btn-outline-warning text-start">
+                        <i class="fas fa-layer-group me-2"></i>Manage Batches
+                    </a>
+                    <a asp-controller="Events" asp-action="Create" class="btn btn-outline-info text-start">
+                        <i class="fas fa-calendar-plus me-2"></i>Create Event
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

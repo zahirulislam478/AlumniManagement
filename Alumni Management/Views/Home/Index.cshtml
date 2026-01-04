@@ -1,0 +1,550 @@
+﻿@{
+    ViewData["Title"] = "Home";
+}
+
+<!-- Hero Slider Section - FULL WIDTH -->
+<div id="heroCarousel" class="carousel slide hero-carousel" data-bs-ride="carousel">
+    <div class="carousel-indicators">
+        <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="0" class="active"></button>
+        <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="1"></button>
+        <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="2"></button>
+    </div>
+
+    <div class="carousel-inner">
+        <!-- Slide 1 - Welcome -->
+        <div class="carousel-item active">
+            <div class="hero-slide" style="background: linear-gradient(135deg, rgba(109, 40, 217, 0.95), rgba(124, 58, 237, 0.9)), url('https://images.unsplash.com/photo-1523050854058-8df90110c9f1?w=1920') center/cover;">
+                <div class="container">
+                    <div class="row align-items-center">
+                        <div class="col-lg-7">
+                            <div class="hero-content" data-aos="fade-right">
+                                <span class="hero-badge">
+                                    <i class="fas fa-graduation-cap me-2"></i>Welcome to Alumni Network
+                                </span>
+                                <h1 class="hero-title">Connect with Your <span class="text-warning">Alma Mater</span></h1>
+                                <p class="hero-subtitle">Join thousands of alumni building lifelong connections, advancing careers, and giving back to the community.</p>
+                                <div class="hero-buttons">
+                                    @if (!User.Identity.IsAuthenticated)
+                                    {
+                                        <a asp-controller="Account" asp-action="Register" class="btn btn-light btn-lg me-3">
+                                            <i class="fas fa-user-plus me-2"></i>Join Network
+                                        </a>
+                                        <a asp-controller="Account" asp-action="Login" class="btn btn-outline-light btn-lg">
+                                            <i class="fas fa-sign-in-alt me-2"></i>Sign In
+                                        </a>
+                                    }
+                                    else
+                                    {
+                                        <a asp-controller="Dashboard" asp-action="Index" class="btn btn-light btn-lg me-3">
+                                            <i class="fas fa-tachometer-alt me-2"></i>Go to Dashboard
+                                        </a>
+                                        <a asp-controller="Alumni" asp-action="Index" class="btn btn-outline-light btn-lg">
+                                            <i class="fas fa-users me-2"></i>Browse Alumni
+                                        </a>
+                                    }
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-lg-5 d-none d-lg-block">
+                            <div class="hero-stats">
+                                <div class="stat-card">
+                                    <div class="stat-icon bg-warning">
+                                        <i class="fas fa-users"></i>
+                                    </div>
+                                    <div class="stat-info">
+                                        <h3>@ViewBag.Stats.TotalAlumni+</h3>
+                                        <p>Active Alumni</p>
+                                    </div>
+                                </div>
+                                <div class="stat-card">
+                                    <div class="stat-icon bg-success">
+                                        <i class="fas fa-briefcase"></i>
+                                    </div>
+                                    <div class="stat-info">
+                                        <h3>@ViewBag.Stats.TotalJobs+</h3>
+                                        <p>Job Opportunities</p>
+                                    </div>
+                                </div>
+                                <div class="stat-card">
+                                    <div class="stat-icon bg-info">
+                                        <i class="fas fa-calendar"></i>
+                                    </div>
+                                    <div class="stat-info">
+                                        <h3>@ViewBag.Stats.TotalEvents+</h3>
+                                        <p>Events This Year</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 2 - Events -->
+        <div class="carousel-item">
+            <div class="hero-slide" style="background: linear-gradient(135deg, rgba(124, 58, 237, 0.95), rgba(139, 92, 246, 0.9)), url('https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=1920') center/cover;">
+                <div class="container">
+                    <div class="row align-items-center">
+                        <div class="col-lg-8 mx-auto text-center">
+                            <div class="hero-content">
+                                <span class="hero-badge">
+                                    <i class="fas fa-calendar-star me-2"></i>Upcoming Events
+                                </span>
+                                <h1 class="hero-title">Never Miss an <span class="text-warning">Alumni Event</span></h1>
+                                <p class="hero-subtitle">From reunions to networking sessions, stay connected with exciting events happening throughout the year.</p>
+                                <div class="hero-buttons">
+                                    <a asp-controller="Events" asp-action="Index" class="btn btn-light btn-lg me-3">
+                                        <i class="fas fa-calendar me-2"></i>View All Events
+                                    </a>
+                                    @if (User.IsInRole("InstitutionAdmin"))
+                                    {
+                                        <a asp-controller="Events" asp-action="Create" class="btn btn-outline-light btn-lg">
+                                            <i class="fas fa-plus me-2"></i>Create Event
+                                        </a>
+                                    }
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 3 - Career -->
+        <div class="carousel-item">
+            <div class="hero-slide" style="background: linear-gradient(135deg, rgba(139, 92, 246, 0.95), rgba(168, 85, 247, 0.9)), url('https://images.unsplash.com/photo-1521737711867-e3b97375f902?w=1920') center/cover;">
+                <div class="container">
+                    <div class="row align-items-center">
+                        <div class="col-lg-8 mx-auto text-center">
+                            <div class="hero-content">
+                                <span class="hero-badge">
+                                    <i class="fas fa-rocket me-2"></i>Career Opportunities
+                                </span>
+                                <h1 class="hero-title">Advance Your <span class="text-warning">Career</span></h1>
+                                <p class="hero-subtitle">Access exclusive job opportunities, mentorship programs, and career resources from fellow alumni.</p>
+                                <div class="hero-buttons">
+                                    <a asp-controller="Jobs" asp-action="Index" class="btn btn-light btn-lg me-3">
+                                        <i class="fas fa-briefcase me-2"></i>Browse Jobs
+                                    </a>
+                                    @if (User.IsInRole("Alumni"))
+                                    {
+                                        <a asp-controller="Jobs" asp-action="Post" class="btn btn-outline-light btn-lg">
+                                            <i class="fas fa-plus me-2"></i>Post a Job
+                                        </a>
+                                    }
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <button class="carousel-control-prev" type="button" data-bs-target="#heroCarousel" data-bs-slide="prev">
+        <span class="carousel-control-prev-icon"></span>
+    </button>
+    <button class="carousel-control-next" type="button" data-bs-target="#heroCarousel" data-bs-slide="next">
+        <span class="carousel-control-next-icon"></span>
+    </button>
+</div>
+
+<!-- Stats Overview -->
+<div class="container my-5 py-5">
+    <div class="row g-4">
+        <div class="col-md-3 col-sm-6">
+            <div class="stats-box" data-aos="fade-up" data-aos-delay="100">
+                <div class="stats-icon-wrapper bg-purple-soft">
+                    <i class="fas fa-users fa-3x text-purple"></i>
+                </div>
+                <h3 class="stats-number">@ViewBag.Stats.TotalAlumni</h3>
+                <p class="stats-label">Total Alumni</p>
+                <div class="stats-progress">
+                    <div class="progress-bar bg-purple" style="width: 85%"></div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3 col-sm-6">
+            <div class="stats-box" data-aos="fade-up" data-aos-delay="200">
+                <div class="stats-icon-wrapper bg-success-soft">
+                    <i class="fas fa-user-graduate fa-3x text-success"></i>
+                </div>
+                <h3 class="stats-number">@ViewBag.Stats.TotalStudents</h3>
+                <p class="stats-label">Current Students</p>
+                <div class="stats-progress">
+                    <div class="progress-bar bg-success" style="width: 70%"></div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3 col-sm-6">
+            <div class="stats-box" data-aos="fade-up" data-aos-delay="300">
+                <div class="stats-icon-wrapper bg-warning-soft">
+                    <i class="fas fa-calendar-alt fa-3x text-warning"></i>
+                </div>
+                <h3 class="stats-number">@ViewBag.Stats.TotalEvents</h3>
+                <p class="stats-label">Events Hosted</p>
+                <div class="stats-progress">
+                    <div class="progress-bar bg-warning" style="width: 92%"></div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3 col-sm-6">
+            <div class="stats-box" data-aos="fade-up" data-aos-delay="400">
+                <div class="stats-icon-wrapper bg-info-soft">
+                    <i class="fas fa-briefcase fa-3x text-info"></i>
+                </div>
+                <h3 class="stats-number">@ViewBag.Stats.TotalJobs</h3>
+                <p class="stats-label">Job Opportunities</p>
+                <div class="stats-progress">
+                    <div class="progress-bar bg-info" style="width: 78%"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Why Join Section -->
+<div class="why-join-section py-5">
+    <div class="container">
+        <div class="text-center mb-5" data-aos="fade-up">
+            <h2 class="section-title">Why Join Our Alumni Network?</h2>
+            <p class="section-subtitle">Discover the benefits of staying connected</p>
+        </div>
+        <div class="row g-4">
+            <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="100">
+                <div class="feature-card">
+                    <div class="feature-icon bg-purple">
+                        <i class="fas fa-network-wired"></i>
+                    </div>
+                    <h4>Network & Connect</h4>
+                    <p>Build meaningful relationships with alumni worldwide. Expand your professional network and create lasting friendships.</p>
+                    <a asp-controller="Alumni" asp-action="Index" class="feature-link">
+                        Explore Directory <i class="fas fa-arrow-right ms-2"></i>
+                    </a>
+                </div>
+            </div>
+            <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="200">
+                <div class="feature-card">
+                    <div class="feature-icon bg-success">
+                        <i class="fas fa-calendar-check"></i>
+                    </div>
+                    <h4>Exclusive Events</h4>
+                    <p>Attend reunions, networking sessions, and professional development workshops designed exclusively for alumni.</p>
+                    <a asp-controller="Events" asp-action="Index" class="feature-link">
+                        View Events <i class="fas fa-arrow-right ms-2"></i>
+                    </a>
+                </div>
+            </div>
+            <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="300">
+                <div class="feature-card">
+                    <div class="feature-icon bg-warning">
+                        <i class="fas fa-hands-helping"></i>
+                    </div>
+                    <h4>Career Support</h4>
+                    <p>Access job opportunities, mentorship programs, and career guidance from experienced professionals in your field.</p>
+                    <a asp-controller="Jobs" asp-action="Index" class="feature-link">
+                        Browse Jobs <i class="fas fa-arrow-right ms-2"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Call to Action -->
+@if (!User.Identity.IsAuthenticated)
+{
+    <div class="container my-5">
+        <div class="cta-section" data-aos="zoom-in">
+            <div class="cta-card">
+                <div class="row align-items-center">
+                    <div class="col-lg-8">
+                        <h2 class="cta-title">Ready to Join the Network?</h2>
+                        <p class="cta-text">Connect with fellow alumni, discover opportunities, and stay engaged with your alma mater.</p>
+                    </div>
+                    <div class="col-lg-4 text-lg-end">
+                        <a asp-controller="Account" asp-action="Register" class="btn btn-light btn-lg">
+                            <i class="fas fa-user-plus me-2"></i>Register Now
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+}
+
+<!-- Success Stories -->
+<div class="container my-5 py-5">
+    <div class="text-center mb-5" data-aos="fade-up">
+        <h2 class="section-title">Success Stories</h2>
+        <p class="section-subtitle">Inspiring journeys from our alumni community</p>
+    </div>
+    <div class="row g-4">
+        <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="100">
+            <div class="story-card">
+                <div class="story-image" style="background: linear-gradient(135deg, rgba(109, 40, 217, 0.8), rgba(124, 58, 237, 0.6)), url('https://images.unsplash.com/photo-1560250097-0b93528c311a?w=400') center/cover;">
+                    <div class="story-badge">Tech Leader</div>
+                </div>
+                <div class="story-content">
+                    <h5>From Campus to Silicon Valley</h5>
+                    <p class="text-muted">"The network I built here opened doors I never imagined. Now I'm helping the next generation do the same."</p>
+                    <div class="story-meta">
+                        <strong>John Doe</strong> • Batch 2015
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="200">
+            <div class="story-card">
+                <div class="story-image" style="background: linear-gradient(135deg, rgba(124, 58, 237, 0.8), rgba(139, 92, 246, 0.6)), url('https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=400') center/cover;">
+                    <div class="story-badge">Entrepreneur</div>
+                </div>
+                <div class="story-content">
+                    <h5>Building Dreams Together</h5>
+                    <p class="text-muted">"Met my co-founder at an alumni event. Today we're running a successful startup with 50+ employees."</p>
+                    <div class="story-meta">
+                        <strong>Sarah Ahmed</strong> • Batch 2017
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="300">
+            <div class="story-card">
+                <div class="story-image" style="background: linear-gradient(135deg, rgba(139, 92, 246, 0.8), rgba(168, 85, 247, 0.6)), url('https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400') center/cover;">
+                    <div class="story-badge">Social Impact</div>
+                </div>
+                <div class="story-content">
+                    <h5>Creating Positive Change</h5>
+                    <p class="text-muted">"Alumni mentorship helped me launch an NGO that's now impacting thousands of lives across Bangladesh."</p>
+                    <div class="story-meta">
+                        <strong>Karim Rahman</strong> • Batch 2018
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    /* Purple theme colors */
+    .bg-purple-soft {
+        background: rgba(124, 58, 237, 0.1);
+    }
+
+    .text-purple {
+        color: #7c3aed;
+    }
+
+    .bg-purple {
+        background: #7c3aed;
+    }
+
+    /* Stats Boxes */
+    .stats-box {
+        background: white;
+        border-radius: 16px;
+        padding: 2rem;
+        text-align: center;
+        box-shadow: 0 5px 25px rgba(124, 58, 237, 0.1);
+        transition: all 0.3s;
+        border: 2px solid transparent;
+    }
+
+        .stats-box:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(124, 58, 237, 0.2);
+            border-color: rgba(124, 58, 237, 0.2);
+        }
+
+    .stats-icon-wrapper {
+        width: 85px;
+        height: 85px;
+        margin: 0 auto 1.5rem;
+        border-radius: 20px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .stats-number {
+        font-size: 2.8rem;
+        font-weight: 900;
+        margin: 0;
+        color: #1e293b;
+        background: linear-gradient(135deg, #7c3aed, #8b5cf6);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+    }
+
+    .stats-label {
+        color: #64748b;
+        margin: 0.5rem 0 1rem;
+        font-weight: 600;
+        font-size: 1.05rem;
+    }
+
+    .stats-progress {
+        height: 8px;
+        background: #e2e8f0;
+        border-radius: 10px;
+        overflow: hidden;
+    }
+
+        .stats-progress .progress-bar {
+            height: 100%;
+            border-radius: 10px;
+            transition: width 1.5s ease;
+        }
+
+    /* Section Titles */
+    .section-title {
+        font-size: 3rem;
+        font-weight: 900;
+        color: #1e293b;
+        margin-bottom: 1rem;
+    }
+
+    .section-subtitle {
+        font-size: 1.3rem;
+        color: #64748b;
+    }
+
+    /* Feature Cards */
+    .feature-card {
+        background: white;
+        border-radius: 16px;
+        padding: 2.5rem;
+        box-shadow: 0 5px 25px rgba(124, 58, 237, 0.08);
+        transition: all 0.3s;
+        height: 100%;
+        border: 2px solid transparent;
+    }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 45px rgba(124, 58, 237, 0.15);
+            border-color: rgba(124, 58, 237, 0.2);
+        }
+
+    .feature-icon {
+        width: 85px;
+        height: 85px;
+        border-radius: 20px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 2.2rem;
+        color: white;
+        margin-bottom: 1.5rem;
+    }
+
+    .feature-card h4 {
+        font-size: 1.6rem;
+        font-weight: 800;
+        margin-bottom: 1rem;
+        color: #1e293b;
+    }
+
+    .feature-card p {
+        color: #64748b;
+        line-height: 1.8;
+        margin-bottom: 1.5rem;
+        font-size: 1.05rem;
+    }
+
+    .feature-link {
+        color: #7c3aed;
+        font-weight: 600;
+        text-decoration: none;
+        transition: all 0.3s;
+        display: inline-block;
+    }
+
+        .feature-link:hover {
+            color: #6d28d9;
+            transform: translateX(5px);
+        }
+
+    /* CTA Section */
+    .cta-card {
+        background: linear-gradient(135deg, #7c3aed, #8b5cf6);
+        border-radius: 20px;
+        padding: 3.5rem;
+        color: white;
+        box-shadow: 0 20px 60px rgba(124, 58, 237, 0.4);
+    }
+
+    .cta-title {
+        font-size: 2.5rem;
+        font-weight: 900;
+        margin-bottom: 1rem;
+    }
+
+    .cta-text {
+        font-size: 1.2rem;
+        opacity: 0.95;
+        margin: 0;
+    }
+
+    /* Story Cards */
+    .story-card {
+        background: white;
+        border-radius: 16px;
+        overflow: hidden;
+        box-shadow: 0 5px 25px rgba(124, 58, 237, 0.08);
+        transition: all 0.3s;
+        border: 2px solid transparent;
+    }
+
+        .story-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 45px rgba(124, 58, 237, 0.15);
+            border-color: rgba(124, 58, 237, 0.2);
+        }
+
+    .story-image {
+        height: 280px;
+        display: flex;
+        align-items: flex-end;
+        padding: 1.5rem;
+    }
+
+    .story-badge {
+        background: rgba(255, 255, 255, 0.95);
+        padding: 0.6rem 1.2rem;
+        border-radius: 50px;
+        font-size: 0.9rem;
+        font-weight: 700;
+        color: #7c3aed;
+    }
+
+    .story-content {
+        padding: 2rem;
+    }
+
+        .story-content h5 {
+            font-weight: 800;
+            margin-bottom: 1rem;
+            color: #1e293b;
+            font-size: 1.3rem;
+        }
+
+    .story-meta {
+        padding-top: 1rem;
+        border-top: 2px solid #e2e8f0;
+        color: #64748b;
+        font-size: 0.95rem;
+    }
+</style>
+
+@section Scripts {
+    <script>
+        // Auto-advance carousel
+        var carousel = new bootstrap.Carousel(document.getElementById('heroCarousel'), {
+            interval: 6000,
+            wrap: true,
+            pause: 'hover'
+        });
+    </script>
+}

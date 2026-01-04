@@ -1,0 +1,161 @@
+﻿@model Alumnus
+@{
+    ViewData["Title"] = $"{Model.FirstName} {Model.LastName} - Profile";
+}
+
+<div class="row">
+    <div class="col-md-4">
+        <div class="card mb-4">
+            <div class="card-body text-center">
+                <div class="rounded-circle bg-primary text-white d-flex align-items-center justify-content-center mx-auto mb-3"
+                     style="width: 120px; height: 120px; font-size: 48px;">
+                    @Model.FirstName.Substring(0, 1)@Model.LastName.Substring(0, 1)
+                </div>
+                <h3 class="fw-bold mb-1">@Model.FirstName @Model.LastName</h3>
+                <p class="text-muted mb-3">@Model.Department?.DepartmentName</p>
+
+                @* Fix 1: Handle nullable bool with == true *@
+                @if (Model.IsAvailableForMentorship == true)
+                {
+                    <span class="badge bg-success mb-3">
+                        <i class="fas fa-user-check me-1"></i>Available for Mentorship
+                    </span>
+                }
+
+                @if (!string.IsNullOrEmpty(Model.LinkedIn))
+                {
+                    <a href="@Model.LinkedIn" target="_blank" class="btn btn-outline-primary w-100 mb-2">
+                        <i class="fab fa-linkedin me-2"></i>LinkedIn Profile
+                    </a>
+                }
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header">
+                <h6 class="mb-0"><i class="fas fa-info-circle me-2"></i>Quick Info</h6>
+            </div>
+            <div class="card-body">
+                <p class="mb-2">
+                    <strong><i class="fas fa-graduation-cap text-primary me-2"></i>Batch:</strong><br>
+                    @Model.Batch?.BatchName
+                </p>
+                <p class="mb-2">
+                    <strong><i class="fas fa-calendar text-warning me-2"></i>Graduation Year:</strong><br>
+                    @Model.GraduationYear
+                </p>
+                @* Fix 2: Handle nullable bool with == true *@
+                @if (Model.ShowEmail == true && !string.IsNullOrEmpty(Model.Email))
+                {
+                    <p class="mb-2">
+                        <strong><i class="fas fa-envelope text-info me-2"></i>Email:</strong><br>
+                        <a href="mailto:@Model.Email">@Model.Email</a>
+                    </p>
+                }
+                @* Fix 3: Handle nullable bool with == true *@
+                @if (Model.ShowPhone == true && !string.IsNullOrEmpty(Model.Phone))
+                {
+                    <p class="mb-0">
+                        <strong><i class="fas fa-phone text-success me-2"></i>Phone:</strong><br>
+                        @Model.Phone
+                    </p>
+                }
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-8">
+        @if (!string.IsNullOrEmpty(Model.Bio))
+        {
+            <div class="card mb-4">
+                <div class="card-header">
+                    <h5 class="mb-0"><i class="fas fa-user me-2"></i>About</h5>
+                </div>
+                <div class="card-body">
+                    <p class="mb-0">@Model.Bio</p>
+                </div>
+            </div>
+        }
+
+        @if (Model.AlumniWorkExperiences.Any())
+        {
+            <div class="card mb-4">
+                <div class="card-header">
+                    <h5 class="mb-0"><i class="fas fa-briefcase me-2"></i>Work Experience</h5>
+                </div>
+                <div class="card-body">
+                    @foreach (var exp in Model.AlumniWorkExperiences.OrderByDescending(e => e.StartDate))
+                    {
+                        <div class="mb-3 pb-3 border-bottom">
+                            <h6 class="fw-bold mb-1">@exp.Designation</h6>
+                            <p class="text-primary mb-1">@exp.CompanyName</p>
+                            <small class="text-muted">
+                                <i class="fas fa-calendar me-1"></i>
+                                @exp.StartDate.ToString("MMM yyyy") -
+                                @* Fix 4: Handle nullable bool with == true *@
+                                @(exp.IsCurrent == true ? "Present" : exp.EndDate?.ToString("MMM yyyy"))
+                            </small>
+                            @if (!string.IsNullOrEmpty(exp.Description))
+                            {
+                                <p class="mt-2 mb-0">@exp.Description</p>
+                            }
+                        </div>
+                    }
+                </div>
+            </div>
+        }
+
+        @if (Model.AlumniEducations.Any())
+        {
+            <div class="card mb-4">
+                <div class="card-header">
+                    <h5 class="mb-0"><i class="fas fa-university me-2"></i>Education</h5>
+                </div>
+                <div class="card-body">
+                    @foreach (var edu in Model.AlumniEducations.OrderByDescending(e => e.EndYear))
+                    {
+                        <div class="mb-3">
+                            <h6 class="fw-bold mb-1">@edu.DegreeTitle</h6>
+                            <p class="text-primary mb-1">@edu.InstitutionName</p>
+                            <small class="text-muted">
+                                @edu.StartYear - @edu.EndYear
+                                @* Fix 5: Change CGPA to Cgpa (case-sensitive) *@
+                                @if (edu.Cgpa.HasValue)
+                                {
+                                    <span> | CGPA: @edu.Cgpa.Value.ToString("0.00")</span>
+                                }
+                            </small>
+                        </div>
+                    }
+                </div>
+            </div>
+        }
+
+        @if (Model.AlumniAchievements.Any())
+        {
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="mb-0"><i class="fas fa-trophy me-2"></i>Achievements</h5>
+                </div>
+                <div class="card-body">
+                    @foreach (var achievement in Model.AlumniAchievements.OrderByDescending(a => a.AchievementDate))
+                    {
+                        <div class="mb-3">
+                            <h6 class="fw-bold mb-1">
+                                <i class="fas fa-award text-warning me-2"></i>@achievement.Title
+                            </h6>
+                            @if (!string.IsNullOrEmpty(achievement.Description))
+                            {
+                                <p class="mb-1">@achievement.Description</p>
+                            }
+                            @if (achievement.AchievementDate.HasValue)
+                            {
+                                <small class="text-muted">@achievement.AchievementDate.Value.ToString("MMMM yyyy")</small>
+                            }
+                        </div>
+                    }
+                </div>
+            </div>
+        }
+    </div>
+</div>

@@ -1,0 +1,32 @@
+﻿@model IEnumerable<Department>
+@{
+    ViewData["Title"] = "Departments";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2 class="fw-bold"><i class="fas fa-building text-primary me-2"></i>Departments</h2>
+    <a asp-action="Create" class="btn btn-primary">
+        <i class="fas fa-plus me-2"></i>Add Department
+    </a>
+</div>
+
+<div class="row g-4">
+    @foreach (var dept in Model)
+    {
+        <div class="col-md-4">
+            <div class="card">
+                <div class="card-body">
+                    <h5 class="fw-bold mb-2">@dept.DepartmentName</h5>
+                    <p class="text-muted mb-2">Code: @dept.DepartmentCode</p>
+                    @if (!string.IsNullOrEmpty(dept.ShortName))
+                    {
+                        <span class="badge bg-primary">@dept.ShortName</span>
+                    }
+                    <span class="badge bg-@(dept.IsActive ? "success" : "danger")">
+                        @(dept.IsActive ? "Active" : "Inactive")
+                    </span>
+                </div>
+            </div>
+        </div>
+    }
+</div>
